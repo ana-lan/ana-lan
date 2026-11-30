@@ -2,7 +2,7 @@
 
 # Anagha Langhe
 
-**ML / Data Engineer** &nbsp;·&nbsp; building RAG systems, serving LLMs, data pipelines, and poking at what's inside LLMs
+**ML / Data Engineer** &nbsp;·&nbsp; building RAG systems, optimizing LLM inference, data pipelines, and poking at what's inside LLMs
 
 MS CS @ UT Dallas (May 2026) &nbsp;·&nbsp; Dallas, TX
 
@@ -17,6 +17,7 @@ MS CS @ UT Dallas (May 2026) &nbsp;·&nbsp; Dallas, TX
 
 ## Currently
 
+- ⚡ Shipped **MarginKV**, a study of compressed, reusable KV caches for LLM rerankers: 4.2x smaller document KV within one nDCG@10 point on BEIR
 - 🧑‍💻 Full-Stack Developer (volunteer) on **Saayam For All's** GenAI team, building Python microservices on AWS EKS with Kafka
 - 💸 Shipped **Downshift**, an open-source CLI + GitHub Action on PyPI that finds which LLM calls can safely move to cheaper models
 - 🔍 Digging into **mechanistic interpretability**: trained an SAE on GPT-2-small and built a live safety monitor from it
@@ -29,6 +30,16 @@ MS CS @ UT Dallas (May 2026) &nbsp;·&nbsp; Dallas, TX
 ## Featured Projects
 
 <table>
+<tr>
+<td colspan="2" valign="top">
+
+**[MarginKV](https://github.com/ana-lan/marginkv)** &nbsp;·&nbsp; [results explorer](https://marginkv.vercel.app) &nbsp;·&nbsp; [🤗 model](https://huggingface.co/ana-lan/marginkv-qwen3-reranker-0.6b-docfirst)
+Storage-efficient KV cache reuse for decoder-only reranking. Restructured Qwen3-Reranker-0.6B to read the document first so its KV cache is built once and reused across queries, with LoRA recovering nDCG@10 to within 0.005 of the original on BEIR. KIVI-style INT4 cut stored KV 3.2x with ≤0.001 nDCG@10 change, and INT4 plus 75% token pruning reached 4.2x within 0.003. On vLLM, FP8 KV doubled cache capacity and raised document reuse 1.3 to 1.4x, and a block-level cache simulator matched every measured hit rate.
+
+`PyTorch` `Qwen3` `LoRA` `KV Cache Quantization` `vLLM` `Hugging Face`
+
+</td>
+</tr>
 <tr>
 <td colspan="2" valign="top">
 
@@ -106,6 +117,8 @@ Streams live market data via Kafka + Spark Structured Streaming into a Redshift 
 ![LLM](https://img.shields.io/badge/-LLM-0d1117?style=flat-square)
 ![LLM Evaluation](https://img.shields.io/badge/-LLM_Evaluation-0d1117?style=flat-square)
 ![Quantization](https://img.shields.io/badge/-Quantization-0d1117?style=flat-square)
+![KV Cache](https://img.shields.io/badge/-KV_Cache_Optimization-0d1117?style=flat-square)
+![LoRA](https://img.shields.io/badge/-LoRA_/_PEFT-0d1117?style=flat-square)
 ![Mechanistic Interpretability](https://img.shields.io/badge/-Mechanistic_Interpretability-0d1117?style=flat-square)
 ![Sparse Autoencoders](https://img.shields.io/badge/-Sparse_Autoencoders-0d1117?style=flat-square)
 ![TransformerLens](https://img.shields.io/badge/-TransformerLens-0d1117?style=flat-square)
